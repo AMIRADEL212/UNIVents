@@ -1,4 +1,4 @@
-# Web ECU
+# UNIvents
 
 UNIVents event management website source code.
 
