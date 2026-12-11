@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UNIvents - My Profile</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+
+  <body>
+    <header class="profile-header">
+      <nav>
+        <h2><a href="index.html">UNIvents</a></h2>
+
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="events.html">Events</a></li>
+          <li><a href="clubs.html">Clubs</a></li>
+          <li><a href="profile.html">My Profile</a></li>
+        </ul>
+        <div id="authNav" class="auth-nav"></div>
+      </nav>
+    </header>
+
+    <main class="profile-page">
+      <div class="profile-heading">
+        <h1>My Profile</h1>
+      </div>
+
+      <section class="profile-card">
+        <div class="profile-avatar">
+          <span>👤</span>
+        </div>
+
+        <h2 id="profileName">Student Name</h2>
+
+        <div class="profile-info">
+          <div class="info-item">
+            <span>Email Address</span>
+            <strong id="profileEmail">student@email.com</strong>
+          </div>
+
+          <div class="info-item">
+            <span>Student ID</span>
+            <strong id="profileID">123456</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="profile-card interests-card">
+        <h2>Personalized Interests</h2>
+        <p>Choose categories to personalize event recommendations.</p>
+        <div id="interestChoices" class="interest-choices"></div>
+        <button type="button" id="saveInterests" class="booking-btn">Save interests</button>
+        <p id="interestMessage" role="status"></p>
+      </section>
+
+      <section class="bookings-section"><h2>My Favorites</h2><div id="favoritesContainer"></div></section>
+
+      <section class="bookings-section">
+        <h2>My Bookings</h2>
+
+        <div id="bookingsContainer">
+          <p>Loading bookings...</p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>© 2026 EventHub. All Rights Reserved.</p>
+    </footer>
+
+    <script src="js/messages.js"></script>
+    <script src="js/profile.js"></script>
+    <script src="js/auth-nav.js"></script>
+  </body>
+</html>

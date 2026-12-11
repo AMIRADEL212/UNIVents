@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UNIvents - Admin Dashboard</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header>
+      <nav>
+        <h2><a href="index.html">UNIvents</a></h2>
+
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="events.html">Events</a></li>
+        </ul>
+
+        <div id="authNav" class="auth-nav"></div>
+      </nav>
+    </header>
+
+    <main class="admin-dashboard">
+      <h1>Admin Dashboard</h1>
+      <p>Manage and monitor all event bookings.</p>
+
+      <section class="admin-stats">
+        <div class="admin-card">
+          <h3>Total Bookings</h3>
+          <p id="totalBookings">0</p>
+        </div>
+      </section>
+
+      <section class="admin-events">
+        <h2>Workshop Analytics</h2>
+        <p>Bookings and feedback for each workshop.</p>
+        <div class="table-container"><table>
+          <thead><tr><th>Workshop</th><th>Bookings</th><th>Average rating</th><th>Reviews</th></tr></thead>
+          <tbody id="analyticsTable"><tr><td colspan="4">Loading analytics...</td></tr></tbody>
+        </table></div>
+      </section>
+
+      <!-- ADD NEW EVENT -->
+      <section class="admin-events">
+        <h2>Add New Event</h2>
+
+        <form id="eventForm">
+          <div>
+            <label for="eventTitle">Event Title</label>
+            <input
+              type="text"
+              id="eventTitle"
+              placeholder="Enter event title"
+              required
+            />
+          </div>
+
+          <div>
+            <label for="eventDate">Event Date</label>
+            <input type="date" id="eventDate" required />
+          </div>
+
+          <div>
+            <label for="eventLocation">Location</label>
+            <input
+              type="text"
+              id="eventLocation"
+              placeholder="Enter event location"
+              required
+            />
+          </div>
+
+          <div>
+            <label for="eventCategory">Category</label>
+            <input
+              type="text"
+              id="eventCategory"
+              placeholder="Enter event category"
+              required
+            />
+          </div>
+
+          <div>
+            <label for="eventClub">Related Club</label>
+            <select id="eventClub" required>
+              <option value="">Loading clubs...</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="eventImage">Image URL</label>
+            <input
+              type="url"
+              id="eventImage"
+              placeholder="Paste event image URL"
+              required
+            />
+          </div>
+
+          <button type="submit">Add Event</button>
+
+          <p id="eventMessage"></p>
+        </form>
+      </section>
+
+      <!-- MANAGE EVENTS -->
+      <section class="admin-events">
+        <h2>Manage Events</h2>
+
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Event Title</th>
+                <th>Date</th>
+                <th>Location</th>
+                <th>Category</th>
+                <th>Club</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+
+            <tbody id="eventsTable">
+              <tr>
+                <td colspan="6">Loading events...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ALL BOOKINGS -->
+      <section class="admin-bookings">
+        <h2>All Bookings</h2>
+        <button type="button" id="exportBookings" class="booking-btn">Export attendees CSV</button>
+
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Student Name</th>
+                <th>Email</th>
+                <th>Student ID</th>
+                <th>Event</th>
+                <th>Booking ID</th>
+                <th>Booking Date</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+
+            <tbody id="bookingsTable">
+              <tr>
+                <td colspan="7">Loading bookings...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="admin-events">
+        <h2>Publish Event Announcement</h2>
+        <form id="announcementForm">
+          <label for="announcementEvent">Event</label><select id="announcementEvent" required><option value="">Loading events...</option></select>
+          <label for="announcementMessage">Announcement</label><textarea id="announcementMessage" rows="4" maxlength="1000" required></textarea>
+          <button type="submit">Publish announcement</button><p id="announcementMessageStatus" role="status"></p>
+        </form>
+      </section>
+
+      <section class="admin-events">
+        <h2>Manage Announcements</h2>
+        <p>View and remove announcements published for workshops.</p>
+        <div class="table-container"><table>
+          <thead><tr><th>Workshop</th><th>Announcement</th><th>Published</th><th>Actions</th></tr></thead>
+          <tbody id="adminAnnouncementsTable"><tr><td colspan="4">Loading announcements...</td></tr></tbody>
+        </table></div>
+      </section>
+    </main>
+
+    <!-- Custom Edit Modal -->
+    <div id="editModal" class="edit-modal-overlay">
+      <div class="edit-modal">
+        <h2 id="editModalTitle">Edit Event</h2>
+
+        <label id="editInputLabel" for="editInput">Event Title</label>
+        <input type="text" id="editInput" />
+
+        <div class="edit-modal-buttons">
+          <button type="button" id="saveEditBtn">Save</button>
+          <button type="button" id="cancelEditBtn">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="deleteModal" class="custom-modal">
+      <div class="modal-content">
+        <h2 id="deleteModalTitle">Delete Event</h2>
+
+        <p id="deleteModalMessage">
+          Are you sure you want to delete this event?
+        </p>
+
+        <div class="modal-actions">
+          <button type="button" id="confirmDeleteBtn">Delete</button>
+
+          <button type="button" id="cancelDeleteBtn">Cancel</button>
+        </div>
+      </div>
+    </div>
+    <script src="js/messages.js"></script>
+    <script src="js/admin.js"></script>
+    <script src="js/auth-nav.js"></script>
+  </body>
+</html>

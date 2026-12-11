@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UNIvents - Events</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+
+  <body>
+    <!-- Navigation -->
+    <header>
+      <nav>
+        <h2><a href="index.html">UNIvents</a></h2>
+
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="events.html">Events</a></li>
+          <li><a href="clubs.html">Clubs</a></li>
+          <li><a href="profile.html">My Profile</a></li>
+        </ul>
+
+        <div id="authNav" class="auth-nav"></div>
+      </nav>
+    </header>
+
+    <!-- Events Introduction -->
+    <section class="hero">
+      <h1>Explore All Events</h1>
+
+      <p>
+        Discover workshops, conferences and activities happening at your
+        university.
+      </p>
+    </section>
+
+    <!-- Events List -->
+    <section class="events">
+
+      <h2>Available Events</h2>
+      <div class="feature-toolbar">
+        <button type="button" id="calendarToggle" class="booking-btn">Calendar View</button>
+        <label>Month <input type="month" id="calendarMonth"></label>
+      </div>
+      <div id="calendarContainer" class="calendar-grid" hidden></div>
+      <div class="event-container" id="eventsContainer">
+      <p>Loading events...</p>
+      </div>  
+      
+    </section>
+
+    <section class="events" id="recommendationsSection" hidden>
+      <h2>Recommended for You</h2><div id="recommendedEvents" class="event-container"></div>
+    </section>
+    <section class="events">
+      <h2>Event Announcements</h2><div id="announcementsContainer" class="announcement-list"></div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <p>© 2026 EventHub. All Rights Reserved.</p>
+    </footer>
+    <script src="js/messages.js"></script>
+    <script src="js/script.js"></script>
+    <script src="js/auth-nav.js"></script>
+  </body>
+</html>
